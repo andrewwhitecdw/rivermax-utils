@@ -1,33 +1,33 @@
-Rivermax Utils
-===========
+# Rivermax Utils
 
 [![GitHub license](https://img.shields.io/github/license/NVIDIA/nvidia-docker?style=flat-square)](https://github.com/nvidia/rivermax-utils/blob/main/License.md)
 
 This repository contains utility scripts and tools for NVIDIA Rivermax SDK, providing essential tools for system optimization, performance tuning, and various utilities across different platforms.
 
-Overview
---------------------
+## Overview
 
 NVIDIA Rivermax Utils provides a comprehensive set of tools designed to enhance the Rivermax experience by offering system tuning capabilities, performance optimization scripts, and other utility functions to improve your Rivermax development and deployment workflow.
 
-Repository Structure
---------------------
+## Repository Structure
 
-TBD
+- **`tuning/`** - System and network optimization scripts
+  - **[`windows/`](./tuning/windows/)** - Windows-specific scripts
 
-Getting Started
---------------------
+## Getting Started
 
-TBD
+Clone the repository:
+```sh
+git clone https://github.com/nvidia/rivermax-utils.git
+```
 
-Issues and Contribution
---------------------
+Navigate to the specific utility directory for detailed usage instructions e.g., `./tuning/windows/` (for Windows tuning).
+
+## Issues and Contribution
 
 We welcome contributions to the Rivermax Utils repository:  
 * To contribute and make pull requests, please follow the guidelines outlined in the [Contributing](CONTRIBUTING.md) document.
 * Please let us know about any bugs or issues by [filing a new issue](https://github.com/NVIDIA/rivermax-utils/issues/new).
 
-License
---------------------
+## License
 
 This project is licensed under the same terms as the Rivermax SDK. See the [License](License.md) file for details.
