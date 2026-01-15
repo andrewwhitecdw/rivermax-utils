@@ -17,6 +17,7 @@ NVIDIA Rivermax Utils provides a comprehensive set of tools designed to enhance 
   - Query current system state
   - Monitor PTP/PHC synchronization
   - Manage PTP services
+- **[`media_converter/`](./media_converter/)** - MP4 to SMPTE ST 2110-20 raw media format converter
 
 ### Windows Tools
 - **[`windows_tuning/`](./windows_tuning/)** - Tuning scripts

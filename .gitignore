@@ -1,3 +1,6 @@
 *.o
 tags
 build
+
+# media_converter binary
+media_converter/src/media_converter
