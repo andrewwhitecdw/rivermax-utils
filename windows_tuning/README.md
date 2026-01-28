@@ -1,4 +1,4 @@
-# Rivermax Tuning Scripts
+# Rivermax Windows Tuning Scripts
 
 ## Description
 
@@ -41,7 +41,8 @@ system_tuning.ps1 -r -f "C:\Users\<some username>\systemOriginalSettings.json"
 
 #### Limitations
 
-For achieving better performance, consider disabling Windows Defender, disabling unnecessary tasks and applications, and tuning the BIOS as described within the [Rivermax Performance Tuning Guide](https://developer.nvidia.com/downloads/networkingsecuredocumentationriverma-performance-tuning-guidepdf)
+For achieving better performance, consider disabling Windows Defender, disabling unnecessary tasks and applications, and tuning the BIOS.
+Find the Rivermax Performance Tuning Guide on the [NVIDIA Rivermax Getting Started page](https://developer.nvidia.com/networking/rivermax-getting-started)
 
 ## interface_tuning Script
 
