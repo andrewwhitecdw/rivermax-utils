@@ -10,6 +10,15 @@ NVIDIA Rivermax Utils provides a comprehensive set of tools designed to enhance 
 
 ## Repository Structure
 
+### Linux Tools
+- **[`rmx_perf/linux/`](./rmx_perf/linux/)** - Advanced performance tool
+  - Discover NVIDIA network devices
+  - Tune system, network, CPU, GRUB
+  - Query current system state
+  - Monitor PTP/PHC synchronization
+  - Manage PTP services
+
+### Windows Tools
 - **[`windows_tuning/`](./windows_tuning/)** - Tuning scripts
   - System optimization and network interface tuning
   - Available functionality: check, set and restore system tuning
@@ -21,7 +30,7 @@ Clone the repository:
 git clone https://github.com/nvidia/rivermax-utils.git
 ```
 
-Navigate to the specific utility directory for detailed usage instructions e.g., `./windows_tuning/` (for Windows tuning).
+Navigate to the specific tool directory for detailed usage instructions.
 
 ## Issues and Contribution
 
