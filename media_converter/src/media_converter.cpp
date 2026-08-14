@@ -222,7 +222,7 @@ void initialize_params(ConversionParams& params) {
 Status convert_yuv420_to_ycbcr(ConversionParams& params) {
     std::cout << "\n=== Starting YUV420 Planar to YCbCr Packed Conversion ===\n";
 
-    int32_t ret;
+    size_t ret;
     uint16_t output_buffer_offset = 0;
     uint8_t output_buffer[YCBCR_OUTPUT_BUFFER_SIZE];
     uint16_t *cb, *y00, *cr;
@@ -318,7 +318,7 @@ Status convert_yuv420_to_ycbcr(ConversionParams& params) {
 Status convert_yuv422_to_ycbcr(ConversionParams& params) {
     std::cout << "\n=== Starting YUV422 Planar to YCbCr Packed Conversion ===\n";
 
-    int32_t ret;
+    size_t ret;
     uint16_t output_buffer_offset = 0;
     uint8_t output_buffer[YCBCR_OUTPUT_BUFFER_SIZE];
     uint16_t *cb, *y0, *cr;
@@ -400,7 +400,7 @@ Status convert_gbr_to_rgb(ConversionParams& params) {
     uint16_t output_buffer_offset = 0;
     // Note - Divide by 6 because each pixel is 6 bytes (2 G + 2 B + 2 R) and frame_size is 16 bits
     uint32_t ColorSpaceSize = params.frame_params.frame_size / 6;
-    int32_t ret;
+    size_t ret;
 
     std::cout << "\nProcessing frames:\n";
     std::cout << "-----------------\n";
