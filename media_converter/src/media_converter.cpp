@@ -47,6 +47,8 @@ struct FrameParams {
     string resolution;
     string sample_type;
     uint32_t frame_size;
+
+    FrameParams() : bit_depth(0), frame_size(0) {}
 };
 
 struct ConversionParams {
@@ -57,6 +59,9 @@ struct ConversionParams {
     FILE *output_fp;
     FrameParams frame_params;
     std::unique_ptr<uint16_t[]> frame_array;
+
+    ConversionParams()
+        : input_fp(nullptr), file_size(0), output_fp(nullptr) {}
 };
 
 enum class Status {
