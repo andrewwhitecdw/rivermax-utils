@@ -318,7 +318,7 @@ OUTPUT_FILE=""
 FORMAT=""
 RESOLUTION="FHD"
 BIT_DEPTH="10"
-TEMP_DIR="/tmp/media_conversion"
+TEMP_DIR=""
 DURATION=3
 START_TIME=0
 FRAME_RATE=50
@@ -439,13 +439,24 @@ if [ "$FORMAT" = "ycbcr420" ] && [ "$BIT_DEPTH" = "12" ]; then
     usage
 fi
 
-# Create temporary directory
-mkdir -p "$TEMP_DIR"
-if [ "$FORMAT" = "rgb" ] && [ "$BIT_DEPTH" = "8" ]; then
+# Determine whether the C++ converter is required
+needs_converter() {
+    [ "$FORMAT" != "rgb" ] || [ "$BIT_DEPTH" != "8" ]
+}
+
+# Create temporary directory only when the converter is needed
+if needs_converter; then
+    TEMP_DIR=$(mktemp -d /tmp/media_conversion.XXXXXX)
+    TEMP_FILE="$TEMP_DIR/temp_$(basename "$OUTPUT_FILE")"
+    cleanup_temp() {
+        if [ -n "$TEMP_DIR" ] && [ -d "$TEMP_DIR" ]; then
+            rm -rf "$TEMP_DIR"
+        fi
+    }
+    trap cleanup_temp EXIT
+else
     # rgb 8-bit outputs directly to final file (no converter needed)
     TEMP_FILE="$OUTPUT_FILE"
-else
-    TEMP_FILE="$TEMP_DIR/temp_$(basename "$OUTPUT_FILE")"
 fi
 
 # Set ffmpeg pixel format based on format and bit depth
