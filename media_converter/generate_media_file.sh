@@ -235,8 +235,7 @@ fi
 build_converter() {
     echo "Building media_converter..."
     if [ -f "$SCRIPT_DIR/src/Makefile" ]; then
-        (cd "$SCRIPT_DIR/src" && make media_converter)
-        if [ $? -ne 0 ]; then
+        if ! (cd "$SCRIPT_DIR/src" && make media_converter); then
             echo "Error: Failed to build media_converter."
             return 1
         fi
@@ -488,8 +487,7 @@ if [ "$FORMAT" = "rgb" ] && [ "$BIT_DEPTH" = "8" ]; then
 else
     echo "Step 1: Converting MP4 to raw format..."
 fi
-ffmpeg -y -ss "$START_TIME" -t "$DURATION" -i "$INPUT_FILE" -f rawvideo -vcodec rawvideo -pix_fmt "$PIX_FMT" -s "$RESOLUTION_STR" -r "$FRAME_RATE" "$TEMP_FILE"
-if [ $? -ne 0 ]; then
+if ! ffmpeg -y -ss "$START_TIME" -t "$DURATION" -i "$INPUT_FILE" -f rawvideo -vcodec rawvideo -pix_fmt "$PIX_FMT" -s "$RESOLUTION_STR" -r "$FRAME_RATE" "$TEMP_FILE"; then
     echo "Error: ffmpeg conversion failed"
     if [ "$FORMAT" != "rgb" ] || [ "$BIT_DEPTH" != "8" ]; then
         rm -f "$TEMP_FILE"
@@ -502,21 +500,27 @@ if [ "$FORMAT" != "rgb" ] || [ "$BIT_DEPTH" != "8" ]; then
     echo "Step 2: Converting to final format..."
     case $FORMAT in
         ycbcr422)
-            "$SCRIPT_DIR/src/media_converter" -i "$TEMP_FILE" -o "$OUTPUT_FILE" --vbd "$BIT_DEPTH" --vr "$RESOLUTION" --vst YUV422
+            if ! "$SCRIPT_DIR/src/media_converter" -i "$TEMP_FILE" -o "$OUTPUT_FILE" --vbd "$BIT_DEPTH" --vr "$RESOLUTION" --vst YUV422; then
+                echo "Error: media_converter conversion failed"
+                rm -f "$TEMP_FILE"
+                exit 1
+            fi
             ;;
         ycbcr420)
-            "$SCRIPT_DIR/src/media_converter" -i "$TEMP_FILE" -o "$OUTPUT_FILE" --vbd "$BIT_DEPTH" --vr "$RESOLUTION" --vst YUV420
+            if ! "$SCRIPT_DIR/src/media_converter" -i "$TEMP_FILE" -o "$OUTPUT_FILE" --vbd "$BIT_DEPTH" --vr "$RESOLUTION" --vst YUV420; then
+                echo "Error: media_converter conversion failed"
+                rm -f "$TEMP_FILE"
+                exit 1
+            fi
             ;;
         rgb)
-            "$SCRIPT_DIR/src/media_converter" -i "$TEMP_FILE" -o "$OUTPUT_FILE" --vbd "$BIT_DEPTH" --vr "$RESOLUTION" --vst GBR
+            if ! "$SCRIPT_DIR/src/media_converter" -i "$TEMP_FILE" -o "$OUTPUT_FILE" --vbd "$BIT_DEPTH" --vr "$RESOLUTION" --vst GBR; then
+                echo "Error: media_converter conversion failed"
+                rm -f "$TEMP_FILE"
+                exit 1
+            fi
             ;;
     esac
-
-    if [ $? -ne 0 ]; then
-        echo "Error: media_converter conversion failed"
-        rm -f "$TEMP_FILE"
-        exit 1
-    fi
 
     # Cleanup temp file
     rm -f "$TEMP_FILE"
