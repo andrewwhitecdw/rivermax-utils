@@ -88,7 +88,7 @@ ${Y}EXAMPLES${R}
 
 Run '$(basename "$0") ${C}--help${R}' for full documentation including format details.
 EOF
-    exit 1
+    exit "${1:-1}"
 }
 
 # Function to display full/detailed usage (like rmx_perf --help)
@@ -224,7 +224,7 @@ fi
 
 # Check for -h or --help
 if [ "$1" = "-h" ]; then
-    usage
+    usage 0
 fi
 
 if [ "$1" = "--help" ]; then
