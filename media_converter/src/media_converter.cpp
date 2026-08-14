@@ -112,7 +112,7 @@ inline void pack_12bit_2samples(uint8_t* dst, uint16_t v0, uint16_t v1) {
  * @param [out] fp - the file pointer
  * @param [out] FileSize - the size of the file
  */
-void open_input_file(string input_file, FILE*& fp, size_t *FileSize) {
+void open_input_file(const string& input_file, FILE*& fp, size_t *FileSize) {
     fp = fopen(input_file.c_str(), "rb");
     if (fp) {
         fseek(fp, 0, SEEK_END);
